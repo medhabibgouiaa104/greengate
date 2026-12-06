@@ -1,0 +1,124 @@
+{
+  "model": "Ridge (linear baseline)",
+  "test_mae_wh": 0.42638570760465966,
+  "test_rmse_wh": 0.9776545484163498,
+  "test_r2": 0.9840968447550845,
+  "baseline_mean_mae_wh": 5.767358710005109,
+  "baseline_physics_mae_wh": 0.5822219151614901,
+  "per_model": [
+    {
+      "model": "Llama 4 Scout",
+      "actual_wh": 0.19,
+      "predicted_wh": 0.21,
+      "error_pct": 5.44
+    },
+    {
+      "model": "Grok 3 mini Reasoning (high)",
+      "actual_wh": 1.47,
+      "predicted_wh": 1.56,
+      "error_pct": 6.03
+    },
+    {
+      "model": "Claude 3 Haiku",
+      "actual_wh": 1.9,
+      "predicted_wh": 1.89,
+      "error_pct": -0.45
+    },
+    {
+      "model": "GPT-4o mini",
+      "actual_wh": 2.16,
+      "predicted_wh": 2.22,
+      "error_pct": 2.97
+    },
+    {
+      "model": "Gemini 2.5 Pro (AI_Studio)",
+      "actual_wh": 2.6,
+      "predicted_wh": 2.49,
+      "error_pct": -4.26
+    },
+    {
+      "model": "GPT-4.1",
+      "actual_wh": 2.97,
+      "predicted_wh": 2.91,
+      "error_pct": -1.86
+    },
+    {
+      "model": "Claude 3.7 Sonnet",
+      "actual_wh": 3.08,
+      "predicted_wh": 3.09,
+      "error_pct": 0.2
+    },
+    {
+      "model": "GPT-4o (May)",
+      "actual_wh": 3.13,
+      "predicted_wh": 3.12,
+      "error_pct": -0.38
+    },
+    {
+      "model": "DeepSeek R1 (Azure)",
+      "actual_wh": 6.85,
+      "predicted_wh": 7.02,
+      "error_pct": 2.43
+    },
+    {
+      "model": "o1",
+      "actual_wh": 8.07,
+      "predicted_wh": 8.16,
+      "error_pct": 1.03
+    },
+    {
+      "model": "Mistral Large 2 (AWS)",
+      "actual_wh": 9.29,
+      "predicted_wh": 8.75,
+      "error_pct": -5.78
+    },
+    {
+      "model": "Grok 4",
+      "actual_wh": 10.7,
+      "predicted_wh": 10.78,
+      "error_pct": 0.71
+    },
+    {
+      "model": "GPT-5 mini (high)",
+      "actual_wh": 11.32,
+      "predicted_wh": 13.15,
+      "error_pct": 16.19
+    },
+    {
+      "model": "GPT-5 (medium)",
+      "actual_wh": 12.56,
+      "predicted_wh": 13.01,
+      "error_pct": 3.53
+    },
+    {
+      "model": "DeepSeek V3.2 Speciale",
+      "actual_wh": 15.01,
+      "predicted_wh": 14.66,
+      "error_pct": -2.33
+    },
+    {
+      "model": "GPT-5 (high)",
+      "actual_wh": 21.31,
+      "predicted_wh": 22.51,
+      "error_pct": 5.63
+    },
+    {
+      "model": "DeepSeek R1 (DeepSeek) [128k]",
+      "actual_wh": 25.43,
+      "predicted_wh": 24.63,
+      "error_pct": -3.16
+    }
+  ],
+  "top_features": {
+    "MedianFirst Chunk (s)": 16.1078,
+    "log_energy_proxy": 10.3166,
+    "MedianTokens/s": 1.3971,
+    "P5First Chunk (s)": 1.0215,
+    "P25First Chunk (s)": 0.8318,
+    "P95First Chunk (s)": 0.7862,
+    "latency_spread_s": 0.5443,
+    "P75First Chunk (s)": 0.5344,
+    "P25Tokens/s": 0.3021,
+    "energy_proxy_wh": 0.0814
+  }
+}

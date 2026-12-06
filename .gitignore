@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+# model artefacts produced by the notebook
+model.joblib
+features.json
+app.py
+ml/energy_model.joblib
+# local-only files
+.claude/
+GreenGate_code.zip
+Cahier_des_charges_*.pdf
