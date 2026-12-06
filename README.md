@@ -108,7 +108,7 @@ Open http://127.0.0.1:8000 (API docs: http://127.0.0.1:8000/docs).
 
 ## Demo and slides
 - Demo video: [demo.mp4](demo.mp4) (92 MB, open it and click "View raw" to download)
-- Pitch slides: *link to be added*
+- Pitch slides: [GreenGate pitch deck.pptx](GreenGate%20pitch%20deck.pptx) (PowerPoint, 42 MB, the demo video is embedded on slide 8)
 
 ## Licence
 MIT, see [LICENSE](LICENSE).
