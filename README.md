@@ -47,10 +47,10 @@ master_environmental_dataset.csv
 ```
 backend/            FastAPI app: data loading and cleaning, optimizer, API, external prices
 frontend/           React + Vite app (simulator, model comparison, printable report)
-ml/                 energy_model.py (scripted ML pipeline), results.json, exploration.ipynb
+ml/                 energy_model.py (scripted ML pipeline), results.json
 tests/              API and optimizer tests (pytest)
 master_environmental_dataset.csv  the hackathon dataset (72 MB)
-Hackathon_ML_Template.ipynb       hackathon ML template we started from to clean and explore the data
+Hackathon_ML_Environmental.ipynb  notebook used to clean and explore the data (run in Colab, with its results)
 DATA_DISCLOSURE.md  external data used besides the hackathon dataset
 ```
 
@@ -79,7 +79,7 @@ Open http://127.0.0.1:8000 (API docs: http://127.0.0.1:8000/docs).
 
 **Tests**: `python -m pytest tests`
 
-**ML (energy of an unseen model)**: `python ml/energy_model.py`. Ten commented steps: cleaning, leakage removal (56 columns), a physics feature (busy time × power × PUE), a split by model so the 17 test models are never seen, grouped cross-validation, and a comparison with two baselines. On unseen models: MAE 0.43 Wh, R² 0.984 (predicting the mean: MAE 5.77 Wh; physics only: 0.58 Wh). Scores are written to `ml/results.json`. The notebook `ml/exploration.ipynb` is the first exploration of the dataset (run it from the `ml/` folder).
+**ML (energy of an unseen model)**: `python ml/energy_model.py`. Ten commented steps: cleaning, leakage removal (56 columns), a physics feature (busy time × power × PUE), a split by model so the 17 test models are never seen, grouped cross-validation, and a comparison with two baselines. On unseen models: MAE 0.43 Wh, R² 0.984 (predicting the mean: MAE 5.77 Wh; physics only: 0.58 Wh). Scores are written to `ml/results.json`. The notebook `Hackathon_ML_Environmental.ipynb` is the first exploration of the dataset, with its outputs.
 
 ## API
 
