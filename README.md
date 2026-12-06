@@ -17,12 +17,10 @@ GreenGate is paid on results: it charges 20% of the money it saves the client.
 **Baseline**: the model the company uses today (by default, the best-scoring model for the task).
 **Success metric**: % reduction in cost, CO₂ and water **at ≥ the chosen share of today's quality, within the latency limit**.
 
-Example results (presets in the app, dataset window 19 Oct – 18 Nov 2026):
+Example result (preset in the app, dataset window 19 Oct – 18 Nov 2026):
 
 | Scenario | Cost | CO₂ | Water | Quality kept |
 |---|---|---|---|---|
-| Call centre in Sfax (200k req/month, GPT-5 high today) | −98% | −96% | −98% | ≥ 100% |
-| Offshore IT services in Tunis (code + docs) | −84% | −58% | −65% | ≥ 93% |
 | E-commerce in Lyon (1M support req/month + docs) | −76% | −87% | −93% | ≥ 93% |
 
 ## Architecture
@@ -75,7 +73,7 @@ Open http://127.0.0.1:8000 (API docs: http://127.0.0.1:8000/docs).
 |---|---|
 | `GET /api/health` | Dataset loaded, number of models |
 | `GET /api/meta` | Tasks and benchmarks, answer lengths, available models, dataset coverage |
-| `GET /api/presets` | Example companies (Sfax call centre, Tunis IT services, Lyon e-commerce) |
+| `GET /api/presets` | Example company (Lyon e-commerce) |
 | `GET /api/models?task=&length=` | Quality, footprint, hidden tokens, latency and price for every model |
 | `GET /api/models/trend?model=&length=` | Monthly energy / carbon / water history of one model |
 | `POST /api/optimize` | Scenario in, per-use-case recommendation and before/after totals out |

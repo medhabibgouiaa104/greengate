@@ -18,39 +18,6 @@ from .schemas import Scenario
 
 PRESETS: list[dict[str, Any]] = [
     {
-        "id": "callcenter-sfax",
-        "title": "Centre d'appels à Sfax",
-        "market": "TN",
-        "description": "Chatbot WhatsApp pour un opérateur télécom, aujourd'hui entièrement sur GPT-5 (high).",
-        "scenario": {
-            "company": "Centre d'appels (Sfax)",
-            "lines": [
-                {"name": "Chatbot WhatsApp (questions simples)", "task": "support", "requests_per_month": 180_000,
-                 "length": "Short", "input_tokens": 400, "quality_floor": 0.9, "max_p95_s": 10,
-                 "current_model": "GPT-5 (high)"},
-                {"name": "Réclamations complexes", "task": "support", "requests_per_month": 20_000,
-                 "length": "Medium", "input_tokens": 1500, "quality_floor": 0.95, "max_p95_s": None,
-                 "current_model": "GPT-5 (high)"},
-            ],
-        },
-    },
-    {
-        "id": "esn-tunis",
-        "title": "ESN offshore à Tunis",
-        "market": "TN",
-        "description": "Assistant de code et rédaction de documentation pour des clients français.",
-        "scenario": {
-            "company": "ESN offshore (Tunis)",
-            "lines": [
-                {"name": "Assistant de code", "task": "coding", "requests_per_month": 60_000, "length": "Medium",
-                 "input_tokens": 3000, "quality_floor": 0.9, "max_p95_s": None, "current_model": "Claude 4.5 Sonnet"},
-                {"name": "Documentation technique", "task": "instructions", "requests_per_month": 15_000,
-                 "length": "Long", "input_tokens": 2000, "quality_floor": 0.9, "max_p95_s": None,
-                 "current_model": "GPT-5 (medium)"},
-            ],
-        },
-    },
-    {
         "id": "ecommerce-lyon",
         "title": "E-commerce à Lyon",
         "market": "EU",
