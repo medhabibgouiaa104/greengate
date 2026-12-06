@@ -107,7 +107,7 @@ Open http://127.0.0.1:8000 (API docs: http://127.0.0.1:8000/docs).
 - **CSR reporting**: export results in the format of non-financial reports (CSRD in Europe, CSR reports in Tunisia), so they can go straight into a company's carbon assessment.
 
 ## Demo and slides
-- Demo video: *link to be added*
+- Demo video: [demo.mp4](demo.mp4) (92 MB, open it and click "View raw" to download)
 - Pitch slides: *link to be added*
 
 ## Licence
