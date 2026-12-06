@@ -10,6 +10,7 @@ features.json
 app.py
 ml/energy_model.joblib
 # local-only files
+master_environmental_dataset.csv
 .claude/
 GreenGate_code.zip
 Cahier_des_charges_*.pdf
