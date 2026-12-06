@@ -24,7 +24,7 @@ DATA_PATH = Path(os.getenv("DATA_PATH", ROOT / "master_environmental_dataset.csv
 # their footprint is the median over that window (robust to day-to-day noise).
 WINDOW_DAYS = 30
 
-LENGTHS = {"Short": 300, "Medium": 1000, "Long": 1500, "Extra Long": 2000}
+LENGTHS = {"Short": 300, "Medium": 1000, "Long": 1500}
 
 # Task -> benchmark column. Chosen for coverage: HumanEval / Math 500 / MMLU-Pro
 # are ~80-90% empty in the file, so they are deliberately not used.
@@ -129,7 +129,7 @@ def _equivalents(df: pd.DataFrame) -> dict[str, float]:
 
 
 def _build_catalog(df: pd.DataFrame, start: pd.Timestamp) -> pd.DataFrame:
-    recent = df[df["date"] >= start].copy()
+    recent = df[(df["date"] >= start) & df["length"].isin(LENGTHS)].copy()
     recent["hidden_tokens"] = recent["First AnswerToken (s)"] * recent["MedianTokens/s"]
 
     agg = {f"{k}_mean": (v[0], "median") for k, v in IMPACT.items()}

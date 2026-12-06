@@ -3,7 +3,7 @@ import {
 } from 'recharts'
 import { money, num } from '../format.js'
 
-const OUTPUT_TOKENS = { Short: '300', Medium: '1 000', Long: '1 500', 'Extra Long': '2 000' }
+const OUTPUT_TOKENS = { Short: '300', Medium: '1 000', Long: '1 500' }
 
 const AXIS = { stroke: 'var(--line)', tick: { fill: 'var(--muted)', fontSize: 12 }, tickLine: false }
 

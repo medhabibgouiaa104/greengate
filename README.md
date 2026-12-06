@@ -5,12 +5,14 @@
 Built for **MindShift 3.0** (GDSC ENET'Com, Data Science & AI Hackathon, December 5–6, 2026) on `master_environmental_dataset.csv`.
 
 ## The problem
-Companies send every request to the most powerful model "to be safe". In the dataset, one 1,000-token answer costs anywhere from **0.1 Wh to 35 Wh** depending on the model and host. Reasoning models also add thousands of **hidden "thinking" tokens** per request, which are billed but never seen. For Tunisian companies these API bills are paid in scarce foreign currency; for European companies the AI footprint now has to be reported (CSR/ESG).
+Most companies send every request to their most powerful model, just in case. That gets expensive. In the dataset, the same 1,000-token answer uses **0.1 Wh** on one model and **35 Wh** on another. Reasoning models also "think" before they answer, and those **hidden tokens** (often thousands per request) are billed even though nobody reads them. In Tunisia the API bill is paid in foreign currency, which is scarce. In Europe, large companies must publish their carbon footprint (CSRD), and their AI use counts toward it.
 
 ## What GreenGate does
 1. **Measure**: the company describes its AI use cases (task, monthly volume, answer length, current model). GreenGate computes billed tokens (including hidden reasoning tokens), cost in USD and TND, energy, carbon and water, with an uncertainty band.
 2. **Choose**: for each use case, it keeps only models that reach the company's quality floor on the task's benchmark (e.g. 90% of today's quality) and its latency limit (P95 time to first chunk), then picks the one minimizing a weighted cost / carbon / water objective. A "prudent" mode optimizes the 95% worst case using the dataset's `Std` columns.
-3. **Prove**: before/after "bills", a quality-vs-carbon chart per use case, and a printable report for management, the CSR team or a European client. Business model shown in the app: GreenGate takes a share of the savings.
+3. **Prove**: before/after "bills", a quality-vs-carbon chart per use case, and a printable report for management, the CSR team or a European client.
+
+GreenGate is paid on results: it charges 20% of the money it saves the client.
 
 **Baseline**: the model the company uses today (by default, the best-scoring model for the task).
 **Success metric**: % reduction in cost, CO₂ and water **at ≥ the chosen share of today's quality, within the latency limit**.
@@ -35,12 +37,12 @@ master_environmental_dataset.csv
   FastAPI  /api/meta  /api/presets  /api/models  /api/models/trend  /api/optimize
         │
         ▼
-  React (Vite) frontend: Simulator · Model comparison · Printable report · Method
+  React (Vite) frontend: Simulator · Model comparison · Printable report
 ```
 
 - **Backend**: Python, FastAPI, pandas. The CSV is loaded once at startup (~2 s).
 - **Frontend**: React 18 + Vite, Recharts for charts. In production FastAPI serves the built app, so the demo is one process.
-- **Why no ML model in the decision loop?** The brief rewards results you can explain and defend. The footprint values are already in the data; the value added is the decision (filter + optimize) and the baseline comparison. A separate notebook (`Hackathon_ML_Environmental.ipynb`) shows that energy per prompt is predictable for unseen models (R² 0.985 with a grouped split), which is how GreenGate could rate a new model before it appears in the data.
+- **Why no ML model in the decision loop?** We wanted every recommendation to be explainable to a jury and to a client. The footprint of each model is already in the data, so the work is in the decision: filter, optimize, compare with today's model. We still trained a model (see `ml/energy_model.py` below): it predicts the energy of a model it has never seen, so GreenGate could rate a new model before it shows up in the data.
 
 ## Run it
 
@@ -85,11 +87,14 @@ Open http://127.0.0.1:8000 (API docs: http://127.0.0.1:8000/docs).
 - Monthly uncertainty = requests × per-request standard deviation (modelling uncertainty is shared by all requests).
 - External data (prices, exchange rate): see [DATA_DISCLOSURE.md](DATA_DISCLOSURE.md).
 
-## Limits
-- Footprints are modelled estimates from the dataset, not provider measurements.
-- Benchmarks approximate quality; a pilot on real traffic should confirm a switch.
-- Prompt (input) tokens count in cost, but the dataset gives no footprint for them.
-- AI is one part of a company's footprint; GreenGate does not replace a full carbon assessment.
+## Perspectives
+- **Real measurements**: connect GreenGate to the company's actual API bills and usage, replacing dataset estimates with its own figures.
+- **Automatic pilot**: replay a sample of real requests on the recommended model and compare answers before switching.
+- **Real-time router**: an API gateway that sends each request to the right model by difficulty (simple questions to a small model, hard cases to a strong one).
+- **New models**: use the energy model (`ml/energy_model.py`) to rate a model as soon as it is released, before it appears in the data.
+- **Prompt footprint**: add the impact of input tokens, not only their cost.
+- **Live prices**: fetch each provider's published prices and the daily exchange rate automatically.
+- **CSR reporting**: export results in the format of non-financial reports (CSRD in Europe, CSR reports in Tunisia), so they can go straight into a company's carbon assessment.
 
 ## Licence
 MIT, see [LICENSE](LICENSE).

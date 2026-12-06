@@ -115,15 +115,6 @@ export default function ScenarioEditor({ meta, presets, presetId, onPreset, scen
           <input type="checkbox" checked={prefs.risk_aware} onChange={(e) => setPrefs({ risk_aware: e.target.checked })} />
           Prudence : viser le pire cas probable (95 %)
         </label>
-        <Field label="1 USD en dinars" hint="Taux à mettre à jour">
-          <input type="number" min={0.1} step={0.01} value={prefs.usd_to_tnd}
-            onChange={(e) => setPrefs({ usd_to_tnd: Math.max(0.1, Number(e.target.value) || 3) })} />
-        </Field>
-        <Field label="Part GreenGate des économies">
-          <select value={prefs.success_fee} onChange={(e) => setPrefs({ success_fee: Number(e.target.value) })}>
-            {[0.1, 0.15, 0.2, 0.25, 0.3].map((v) => <option key={v} value={v}>{Math.round(v * 100)} %</option>)}
-          </select>
-        </Field>
       </div>
 
       <button type="submit" className="primary" disabled={loading}>

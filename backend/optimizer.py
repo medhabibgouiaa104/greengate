@@ -84,7 +84,7 @@ def optimize_line(ds: Dataset, line: WorkloadLine, prefs: Preferences) -> dict[s
         base = pool[pool["model"] == line.current_model].iloc[0]
     else:
         if line.current_model:
-            warnings.append(f"Modèle actuel « {line.current_model} » introuvable : le meilleur modèle est utilisé.")
+            warnings.append(f"Modèle actuel « {line.current_model} » introuvable : on part du meilleur modèle à la place.")
         best = candidates.sort_values([qcol, "carbon_g_mean"], ascending=[False, True])
         base = best.iloc[0]
 
@@ -120,7 +120,7 @@ def optimize_line(ds: Dataset, line: WorkloadLine, prefs: Preferences) -> dict[s
         choice = min(feasible, key=lambda x: x["score"])["row"]
     else:
         choice = base
-        warnings.append("Aucun modèle ne respecte toutes les contraintes : le modèle actuel est conservé.")
+        warnings.append("Aucun modèle ne respecte toutes les contraintes : on garde le modèle actuel.")
 
     pr_base, pr_new = per_request(base, line), per_request(choice, line)
     m_base = monthly(pr_base, line.requests_per_month, prefs.usd_to_tnd)

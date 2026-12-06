@@ -4,13 +4,11 @@ import ScenarioEditor from './components/ScenarioEditor.jsx'
 import Results from './components/Results.jsx'
 import ModelsView from './components/ModelsView.jsx'
 import ReportView from './components/ReportView.jsx'
-import MethodView from './components/MethodView.jsx'
 
 const TABS = [
   { key: 'simulator', label: 'Simulateur' },
   { key: 'models', label: 'Comparer les modèles' },
   { key: 'report', label: 'Rapport' },
-  { key: 'method', label: 'Méthode et données' },
 ]
 
 export const DEFAULT_PREFS = {
@@ -87,8 +85,9 @@ export default function App() {
             <section className="intro">
               <h1>La bonne IA pour le bon travail.</h1>
               <p>
-                Décrivez comment votre entreprise utilise l'IA. GreenGate compare {meta?.dataset.models_available ?? '…'} modèles
-                et choisit, pour chaque usage, celui qui garde la qualité dont vous avez besoin au coût, au CO₂ et à l'eau les plus bas.
+                Décrivez comment votre entreprise utilise l'IA. Pour chaque usage, GreenGate passe en revue
+                {' '}{meta?.dataset.models_available ?? '…'} modèles et garde le moins cher et le moins polluant parmi ceux qui
+                donnent la qualité dont vous avez besoin.
               </p>
             </section>
             <div className="sim-grid">
@@ -103,7 +102,6 @@ export default function App() {
         )}
         {tab === 'models' && meta && <ModelsView meta={meta} />}
         {tab === 'report' && <ReportView result={result} meta={meta} onGoSimulator={() => setTab('simulator')} />}
-        {tab === 'method' && <MethodView meta={meta} />}
       </main>
 
       <footer className="footer">

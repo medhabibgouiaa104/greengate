@@ -34,7 +34,7 @@ function Trend({ model, length }) {
         <h3>{model} : énergie par requête, mois par mois</h3>
         <p>
           Médiane mensuelle. Entre {data[0]?.month} et {data[data.length - 1]?.month}, l'énergie est passée de {num(first)} à {num(last)} Wh
-          ({last > first ? '+' : '−'}{num(Math.abs(100 * (last / first - 1)), 0)} %). Une étiquette figée serait vite fausse.
+          ({last > first ? '+' : '−'}{num(Math.abs(100 * (last / first - 1)), 0)} %). C'est pour ça que GreenGate se base sur les 30 derniers jours plutôt que sur une note fixe.
         </p>
       </figcaption>
       <div className="chart-box">

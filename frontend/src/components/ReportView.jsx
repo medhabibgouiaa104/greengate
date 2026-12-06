@@ -21,7 +21,7 @@ export default function ReportView({ result, meta, onGoSimulator }) {
   return (
     <div className="page report">
       <div className="report-actions no-print">
-        <p>Ce rapport est prêt à être envoyé à votre direction, à votre responsable RSE ou à un client.</p>
+        <p>Vous pouvez l'envoyer tel quel à votre direction, à votre responsable RSE ou à un client.</p>
         <button type="button" className="primary" onClick={() => window.print()}>Imprimer ou enregistrer en PDF</button>
       </div>
 
@@ -37,7 +37,7 @@ export default function ReportView({ result, meta, onGoSimulator }) {
         <section>
           <h2>Résumé</h2>
           <p>
-            En choisissant pour chaque usage le modèle qui garde la qualité requise au moindre impact, {result.company} peut
+            En passant, pour chaque usage, au modèle le plus sobre qui garde la qualité requise, {result.company} peut
             réduire sa facture IA de <strong>{reduction(totals.saved_pct.cost_usd)}</strong>, ses émissions de
             <strong> {reduction(totals.saved_pct.carbon_kg)}</strong> et sa consommation d'eau de
             <strong> {reduction(totals.saved_pct.water_l)}</strong>.
@@ -81,7 +81,7 @@ export default function ReportView({ result, meta, onGoSimulator }) {
         </section>
 
         <section>
-          <h2>Méthode et limites</h2>
+          <h2>Méthode et hypothèses</h2>
           <ul className="report-list">
             <li>Données : master_environmental_dataset.csv{meta ? `, médiane des 30 derniers jours (${meta.dataset.window_start} au ${meta.dataset.last_snapshot})` : ''}.</li>
             <li>Point de comparaison : le modèle utilisé aujourd'hui pour chaque usage.</li>
