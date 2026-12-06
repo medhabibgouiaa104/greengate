@@ -3,7 +3,7 @@ import { compact, mass, money, num, savedPct, volume } from '../format.js'
 // "réduire de 98 %" (a negative saving would read as an increase: "réduire de −12 %").
 const reduction = (pct) => (pct == null ? '—' : `${num(pct, 0)} %`)
 
-export default function ReportView({ result, meta, onGoSimulator }) {
+export default function ReportView({ result, onGoSimulator }) {
   if (!result) {
     return (
       <div className="page">
@@ -15,7 +15,7 @@ export default function ReportView({ result, meta, onGoSimulator }) {
       </div>
     )
   }
-  const { totals, annual, preferences: prefs } = result
+  const { totals, annual } = result
   const today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 
   return (
@@ -78,18 +78,6 @@ export default function ReportView({ result, meta, onGoSimulator }) {
               ))}
             </tbody>
           </table>
-        </section>
-
-        <section>
-          <h2>Méthode et hypothèses</h2>
-          <ul className="report-list">
-            <li>Données : master_environmental_dataset.csv{meta ? `, médiane des 30 derniers jours (${meta.dataset.window_start} au ${meta.dataset.last_snapshot})` : ''}.</li>
-            <li>Point de comparaison : le modèle utilisé aujourd'hui pour chaque usage.</li>
-            <li>Qualité : score du benchmark de la tâche ; seuil fixé par l'entreprise pour chaque usage.</li>
-            <li>{prefs.risk_aware ? 'Choix prudent : carbone et eau évalués au pire cas probable (moyenne + 1,645 écart-type).' : 'Choix sur les valeurs moyennes.'}</li>
-            <li>Prix des API et taux de change ({num(prefs.usd_to_tnd)} DT pour 1 USD) : données externes, approximatives, à vérifier.</li>
-            <li>Les empreintes sont des estimations modélisées du jeu de données, pas des mesures chez les fournisseurs. Les tokens de réflexion cachés sont estimés (attente avant réponse × vitesse).</li>
-          </ul>
         </section>
       </article>
     </div>

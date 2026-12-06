@@ -101,7 +101,7 @@ export default function App() {
           </div>
         )}
         {tab === 'models' && meta && <ModelsView meta={meta} />}
-        {tab === 'report' && <ReportView result={result} meta={meta} onGoSimulator={() => setTab('simulator')} />}
+        {tab === 'report' && <ReportView result={result} onGoSimulator={() => setTab('simulator')} />}
       </main>
 
       <footer className="footer">
