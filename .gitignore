@@ -11,8 +11,6 @@ app.py
 submission.csv
 ml/energy_model.joblib
 # local-only files
-master_environmental_dataset.csv
-Hackathon_ML_Template.ipynb
 .claude/
 GreenGate_code.zip
 Cahier_des_charges_*.pdf

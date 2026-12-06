@@ -49,6 +49,8 @@ backend/            FastAPI app: data loading and cleaning, optimizer, API, exte
 frontend/           React + Vite app (simulator, model comparison, printable report)
 ml/                 energy_model.py (scripted ML pipeline), results.json, exploration.ipynb
 tests/              API and optimizer tests (pytest)
+master_environmental_dataset.csv  the hackathon dataset (72 MB)
+Hackathon_ML_Template.ipynb       hackathon ML template we started from to clean and explore the data
 DATA_DISCLOSURE.md  external data used besides the hackathon dataset
 ```
 
@@ -56,7 +58,7 @@ DATA_DISCLOSURE.md  external data used besides the hackathon dataset
 
 Requirements: Python 3.10+, Node.js 18+.
 
-**Dataset**: `master_environmental_dataset.csv` (72 MB) is the MindShift 3.0 dataset given by the organisers. It is not stored in this repository. Copy it to the project root, or point to it with the `DATA_PATH` environment variable.
+**Dataset**: `master_environmental_dataset.csv` (72 MB) is the MindShift 3.0 dataset given by the organisers. It is included in the project root, where the app expects it; to use another copy, point to it with the `DATA_PATH` environment variable.
 
 ```bash
 python -m venv .venv
