@@ -42,9 +42,21 @@ master_environmental_dataset.csv
 - **Frontend**: React 18 + Vite, Recharts for charts. In production FastAPI serves the built app, so the demo is one process.
 - **Why no ML model in the decision loop?** We wanted every recommendation to be explainable to a jury and to a client. The footprint of each model is already in the data, so the work is in the decision: filter, optimize, compare with today's model. We still trained a model (see `ml/energy_model.py` below): it predicts the energy of a model it has never seen, so GreenGate could rate a new model before it shows up in the data.
 
+## Project structure
+
+```
+backend/            FastAPI app: data loading and cleaning, optimizer, API, external prices
+frontend/           React + Vite app (simulator, model comparison, printable report)
+ml/                 energy_model.py (scripted ML pipeline), results.json, exploration.ipynb
+tests/              API and optimizer tests (pytest)
+DATA_DISCLOSURE.md  external data used besides the hackathon dataset
+```
+
 ## Run it
 
-Requirements: Python 3.10+, Node.js 18+. Put `master_environmental_dataset.csv` in the project root (or set `DATA_PATH`).
+Requirements: Python 3.10+, Node.js 18+.
+
+**Dataset**: `master_environmental_dataset.csv` (72 MB) is the MindShift 3.0 dataset given by the organisers. It is not stored in this repository. Copy it to the project root, or point to it with the `DATA_PATH` environment variable.
 
 ```bash
 python -m venv .venv
@@ -65,7 +77,7 @@ Open http://127.0.0.1:8000 (API docs: http://127.0.0.1:8000/docs).
 
 **Tests**: `python -m pytest tests`
 
-**ML (energy of an unseen model)**: `python ml/energy_model.py`. Ten commented steps: cleaning, leakage removal (56 columns), a physics feature (busy time × power × PUE), a split by model so the 17 test models are never seen, grouped cross-validation, and a comparison with two baselines. On unseen models: MAE 0.43 Wh, R² 0.984 (predicting the mean: MAE 5.77 Wh; physics only: 0.58 Wh). Scores are written to `ml/results.json`.
+**ML (energy of an unseen model)**: `python ml/energy_model.py`. Ten commented steps: cleaning, leakage removal (56 columns), a physics feature (busy time × power × PUE), a split by model so the 17 test models are never seen, grouped cross-validation, and a comparison with two baselines. On unseen models: MAE 0.43 Wh, R² 0.984 (predicting the mean: MAE 5.77 Wh; physics only: 0.58 Wh). Scores are written to `ml/results.json`. The notebook `ml/exploration.ipynb` is the first exploration of the dataset (run it from the `ml/` folder).
 
 ## API
 
@@ -93,6 +105,10 @@ Open http://127.0.0.1:8000 (API docs: http://127.0.0.1:8000/docs).
 - **Prompt footprint**: add the impact of input tokens, not only their cost.
 - **Live prices**: fetch each provider's published prices and the daily exchange rate automatically.
 - **CSR reporting**: export results in the format of non-financial reports (CSRD in Europe, CSR reports in Tunisia), so they can go straight into a company's carbon assessment.
+
+## Demo and slides
+- Demo video: *link to be added*
+- Pitch slides: *link to be added*
 
 ## Licence
 MIT, see [LICENSE](LICENSE).

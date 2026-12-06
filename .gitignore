@@ -4,13 +4,15 @@ __pycache__/
 .pytest_cache/
 frontend/node_modules/
 frontend/dist/
-# model artefacts produced by the notebook
+# artefacts produced by the notebook
 model.joblib
 features.json
 app.py
+submission.csv
 ml/energy_model.joblib
 # local-only files
 master_environmental_dataset.csv
+Hackathon_ML_Template.ipynb
 .claude/
 GreenGate_code.zip
 Cahier_des_charges_*.pdf
